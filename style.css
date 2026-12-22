@@ -1,3 +1,3 @@
 /* 色や大きさは、自由に変えてOK */
-.board { display: block; width: 100%; background: #071521; border-radius: 8px; }
-.board circle { fill: #ffb84d; fill-opacity: .75; }
+.board { display: block; width: 100%; background: #0b0719; border-radius: 8px; }
+.board circle { fill: #4c24ff; fill-opacity: .75; }

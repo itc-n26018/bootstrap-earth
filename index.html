@@ -52,6 +52,12 @@
 
       <div class="tab-pane" id="tab2">
         <h2 class="h5">「未満」と「以下」で、どれだけ違う？</h2>
+
+        <div class="mb-3">
+          <label for="limit-range" class="from-label">深さの境目：<strong id="limit-val">35</strong> km</label>
+          <input type="range" class="form-range" id="limit-range" min="0" max="600" step="1" value="35">
+        </div>
+        
         <p class="mb-1" id="under-text"></p>
         <div class="progress mb-3" id="under-progress" role="progressbar" aria-label="未満の割合" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
           <div class="progress-bar bg-info" id="under-bar" style="width: 0%"></div>

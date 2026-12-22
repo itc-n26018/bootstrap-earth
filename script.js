@@ -29,7 +29,7 @@ function getY(lat) {
 }
 
 // ----- ★7 1文字の謎 -----
-const LIMIT = 35;                           // 深さの境目（km）。STEP 7 で、ほかの数字に変えてみよう
+let LIMIT = 35;                           // 深さの境目（km）。STEP 7 で、ほかの数字に変えてみよう
 function isUnder(depth) {
   return depth < LIMIT;                     // 見本：LIMIT「未満」
 }
@@ -38,7 +38,7 @@ function isUpTo(depth) {
 }
 
 // ----- ★8 どこのデータを読む？ -----
-const DATA_URL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson";   // ★8 近藤の保存データ → いまの地球のデータ
+const DATA_URL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson";   // ★8 近藤の保存データ → いまの地球のデータ
 
 
 
@@ -95,7 +95,8 @@ function drawMap() {
   let dots = "";
   for (const q of quakes) {
     const [lon, lat] = q.geometry.coordinates;          // 経度, 緯度 の順番
-    dots += `<circle cx="${getX(lon)}" cy="${getY(lat)}" r="1.2"></circle>`;
+    const r = Math.max(0.8, (getMag(q) - 2) * 0.8);
+    dots += `<circle cx="${getX(lon)}" cy="${getY(lat)}" r="${r}"></circle>`;
   }
   el("map").innerHTML = dots;
 }
@@ -118,5 +119,11 @@ function setBar(name, label, n) {
   el(name + "-bar").style.width = percent + "%";
   el(name + "-progress").setAttribute("aria-valuenow", percent.toFixed(1));
 }
+
+el("limit-range").addEventListener("input", (e) => {
+  LIMIT = Number(e.target.value);
+  el("limit-val").textContent = LIMIT;
+  showBars();
+});
 
 start();
