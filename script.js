@@ -93,11 +93,11 @@ function showCards() {
 
 function drawMap() {
   let dots = "";
-  for (const q of quakes) {
-    const [lon, lat] = q.geometry.coordinates;          // 経度, 緯度 の順番
+  quakes.forEach((q, i) => {
+    const [lon, lat] = q.geometry.coordinates;   // 経度, 緯度 の順番
     const r = Math.max(0.8, (getMag(q) - 2) * 0.8);
-    dots += `<circle cx="${getX(lon)}" cy="${getY(lat)}" r="${r}"></circle>`;
-  }
+    dots += `<circle cx="${getX(lon)}" cy="${getY(lat)}" r="${r}" data-index="${i}"></circle>`;
+  });
   el("map").innerHTML = dots;
 }
 
@@ -124,6 +124,23 @@ el("limit-range").addEventListener("input", (e) => {
   LIMIT = Number(e.target.value);
   el("limit-val").textContent = LIMIT;
   showBars();
+});
+
+el("map").addEventListener("click", (e) => {
+  const index = e.target.dataset.index;
+  if (index === undefined) return;
+
+  const q = quakes[index];
+  el("modal-mag").textContent = "M " + getMag(q);
+  el("modal-place").textContent = getPlace(q);
+  el("modal-depth").textContent = getDepth(q) + " km";
+  el("modal-time").textContent = new Date(q.properties.time).toLocaleString(
+    "ja-JP",
+  );
+  el("modal-link").href = q.properties.url;
+
+  const modal = bootstrap.Modal.getOrCreateInstance(el("quake-modal"));
+  modal.show();
 });
 
 start();

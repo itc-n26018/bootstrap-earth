@@ -1,3 +1,6 @@
 /* 色や大きさは、自由に変えてOK */
 .board { display: block; width: 100%; background: #0b0719; border-radius: 8px; }
 .board circle { fill: #4c24ff; fill-opacity: .75; }
+
+.board circle { cursor: pointer; transition: 0.15s; }
+.board circle:hover { fill: #00f0ff; fill-opacity: 1; stroke: #ffffff; stroke-width: 0.8; }

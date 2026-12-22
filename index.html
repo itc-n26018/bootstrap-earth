@@ -99,6 +99,26 @@
     <footer class="small">データ：<a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">U.S. Geological Survey（アメリカ地質調査所）</a></footer>
   </main>
 
+  <div class="modal fade" id="quake-modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title h5" id="modal-title">地震の詳細</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="閉じる"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fs-4 fw-bold mb-2" id="modal-mag"></p>
+          <ul class="list-unstyled mb-3">
+            <li><strong>場所：</strong><span id="modal-place"></span></li>
+            <li><strong>深さ：</strong><span id="modal-depth"></span></li>
+            <li><strong>発生日時：</strong><span id="modal-time"></span></li>
+          </ul>
+          <a id="modal-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm">USGSの公式ページで見る</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
   <script src="script.js"></script>
 </body>
